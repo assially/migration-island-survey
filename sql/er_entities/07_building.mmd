@@ -1,0 +1,22 @@
+%% 建筑维度表 building（联合主键：个案名称 + 维度类型）
+
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  E["建筑维度\n(building)"]
+  ic(["个案名称 island_case\n联合主键之一"])
+  tp(["维度类型 type\n联合主键之一"])
+  val(["关键词取值 value"])
+  ca(["创建时间 created_at"])
+  ua(["更新时间 updated_at"])
+  E --- ic
+  E --- tp
+  E --- val
+  E --- ca
+  E --- ua
+
+  classDef entity fill:#3d7dcc,stroke:#1a4480,color:#fff,font-weight:bold;
+  classDef attr fill:#f0a030,stroke:#8c5a00,color:#111;
+  classDef pk fill:#f0a030,stroke:#b00020,stroke-width:3px,color:#111;
+  class E entity;
+  class val,ca,ua attr;
+  class ic,tp pk;

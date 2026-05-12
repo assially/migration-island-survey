@@ -1,0 +1,26 @@
+%% 文献与链接资源表 resources
+
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  E["文献与链接资源\n(resources)"]
+  id(["主键 id"])
+  ic(["个案名称 island_case"])
+  cat(["资源大类 category"])
+  sub(["子类别 subcategory"])
+  ti(["标题 title"])
+  url(["链接或路径 url"])
+  rt(["资源类型 resource_type"])
+  ca(["创建时间 created_at"])
+  E --- id
+  E --- ic
+  E --- cat
+  E --- sub
+  E --- ti
+  E --- url
+  E --- rt
+  E --- ca
+
+  classDef entity fill:#3d7dcc,stroke:#1a4480,color:#fff,font-weight:bold;
+  classDef attr fill:#f0a030,stroke:#8c5a00,color:#111;
+  class E entity;
+  class id,ic,cat,sub,ti,url,rt,ca attr;

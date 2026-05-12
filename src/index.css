@@ -1,0 +1,325 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Leaflet：必须由父级给出确定高度，否则瓦片区高度为 0 */
+.island-location-map-wrap {
+  width: 100%;
+  height: 480px;
+  min-height: 420px;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.island-location-map-wrap .leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+.island-location-map-wrap.island-location-map-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+}
+
+/* 个案定位标（DivIcon）：去掉 Leaflet 默认方块底 */
+.island-location-map-wrap .island-case-marker-icon.leaflet-div-icon,
+.migration-timeline-map-host .island-case-marker-icon.leaflet-div-icon {
+  background: transparent !important;
+  border: none !important;
+  margin-left: 0 !important;
+  margin-top: 0 !important;
+}
+
+.island-location-map-wrap .island-case-marker-wrap,
+.migration-timeline-map-host .island-case-marker-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  line-height: 0;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.island-location-map-wrap .island-case-marker-wrap .anticon,
+.migration-timeline-map-host .island-case-marker-wrap .anticon {
+  display: block;
+  line-height: 1;
+}
+
+/* 多案导出：针标 + 序号 + 个案名（与图例对应） */
+.island-location-map-wrap .island-case-marker-icon--export-index.leaflet-div-icon {
+  width: 100px !important;
+  height: 52px !important;
+  margin-left: -50px !important;
+  margin-top: -52px !important;
+}
+
+.island-location-map-wrap .island-case-marker-icon--name-label-only.leaflet-div-icon {
+  width: 120px !important;
+  height: 58px !important;
+  margin-left: -60px !important;
+  margin-top: -58px !important;
+}
+
+.island-case-marker-export-bundle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+}
+
+.island-case-marker-export-bundle__label {
+  font-size: 10px;
+  line-height: 1.25;
+  color: #141414;
+  text-align: center;
+  max-width: 98px;
+  max-height: 2.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-bottom: 2px;
+  padding: 2px 4px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.island-case-marker-export-bundle__pinrow {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 22px;
+  width: 100%;
+}
+
+.island-case-marker-export-bundle--name-only .island-case-marker-export-bundle__pinrow--solo {
+  justify-content: center;
+}
+
+.island-case-marker-export-bundle__label--print {
+  max-width: 116px;
+  -webkit-line-clamp: 3;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.island-case-marker-export-bundle__badge {
+  position: absolute;
+  left: 10px;
+  bottom: 14px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: #9d5c3c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+/* 地图左下角：序号—个案名—移民类型色（与针标序号一致） */
+.spatial-map-case-legend {
+  position: absolute;
+  left: 8px;
+  bottom: 28px;
+  z-index: 800;
+  max-width: min(260px, 46vw);
+  max-height: 42%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 8px 10px 6px;
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: none;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+}
+
+.spatial-map-case-legend__title {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.55);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.spatial-map-case-legend__row {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.spatial-map-case-legend__row:last-child {
+  margin-bottom: 0;
+}
+
+.spatial-map-case-legend__swatch {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-top: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.spatial-map-case-legend__num {
+  flex-shrink: 0;
+  min-width: 14px;
+  font-weight: 700;
+  color: #9d5c3c;
+}
+
+.spatial-map-case-legend__name {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  color: #262626;
+}
+
+/* 历史脉络：点选某一地点时针标略强调 */
+.migration-timeline-map-host .island-case-marker-wrap--emphasized {
+  transform: scale(1.12);
+  transform-origin: center bottom;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgba(250, 173, 20, 0.85))
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+/* 方案 A：标题/站名衬线；正文与表格仍用无衬线（body） */
+:root {
+  --app-font-display:
+    'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+}
+
+h1.ant-typography,
+h2.ant-typography,
+h3.ant-typography,
+h4.ant-typography,
+h5.ant-typography {
+  font-family: var(--app-font-display);
+  letter-spacing: 0.02em;
+}
+
+.ant-statistic .ant-statistic-title {
+  font-family: var(--app-font-display);
+  letter-spacing: 0.02em;
+}
+
+body {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    'Noto Sans',
+    sans-serif;
+}
+
+/* 方案 C：顶栏「地图与方志」——石青渐变、坐标网、淡赭光晕 */
+.app-shell-header.ant-layout-header {
+  background: linear-gradient(
+    118deg,
+    #1a3036 0%,
+    #24424a 40%,
+    #1c3338 68%,
+    #2a3d36 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.app-shell-header.ant-layout-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+  pointer-events: none;
+}
+
+.app-shell-header.ant-layout-header::after {
+  content: '';
+  position: absolute;
+  right: -18%;
+  top: -70%;
+  width: 52%;
+  height: 200%;
+  opacity: 0.1;
+  background: radial-gradient(ellipse at center, #c9a068 0%, transparent 58%);
+  pointer-events: none;
+}
+
+.app-shell-header.ant-layout-header .app-shell-header__brand,
+.app-shell-header.ant-layout-header .app-shell-header__right {
+  position: relative;
+  z-index: 1;
+}
+
+.app-shell-header__logo {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+/* 饮食矩阵：横向滚动条细、浅色，降低存在感 */
+.food-matrix-table.ant-table-wrapper .ant-table-content,
+.food-matrix-table.ant-table-wrapper .ant-table-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.food-matrix-table.ant-table-wrapper .ant-table-content::-webkit-scrollbar,
+.food-matrix-table.ant-table-wrapper .ant-table-body::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.food-matrix-table.ant-table-wrapper .ant-table-content::-webkit-scrollbar-track,
+.food-matrix-table.ant-table-wrapper .ant-table-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.food-matrix-table.ant-table-wrapper .ant-table-content::-webkit-scrollbar-thumb,
+.food-matrix-table.ant-table-wrapper .ant-table-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 3px;
+}
+
+.food-matrix-table.ant-table-wrapper .ant-table-content::-webkit-scrollbar-thumb:hover,
+.food-matrix-table.ant-table-wrapper .ant-table-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+}

@@ -1,0 +1,24 @@
+%% 饮食关键词表 food
+
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  E["饮食关键词\n(food)"]
+  id(["主键 id"])
+  ic(["个案名称 island_case"])
+  kw(["关键词 keyword"])
+  cat(["饮食类型 category"])
+  hc(["命中次数 hit_count"])
+  ph(["配图路径 photo_path"])
+  ca(["创建时间 created_at"])
+  E --- id
+  E --- ic
+  E --- kw
+  E --- cat
+  E --- hc
+  E --- ph
+  E --- ca
+
+  classDef entity fill:#3d7dcc,stroke:#1a4480,color:#fff,font-weight:bold;
+  classDef attr fill:#f0a030,stroke:#8c5a00,color:#111;
+  class E entity;
+  class id,ic,kw,cat,hc,ph,ca attr;

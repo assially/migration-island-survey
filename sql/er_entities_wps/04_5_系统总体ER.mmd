@@ -1,0 +1,66 @@
+%% 图4.5 系统总体ER — 与 sql/immigrant_analyze_er.mmd 逻辑一致（完整字段见该文件）
+%% 导出 SVG/PNG：复制到 https://mermaid.live 或使用 @mermaid-js/mermaid-cli
+
+%%{init: {'theme': 'base'}}%%
+erDiagram
+    analytics_user ||--o{ analytics_password_reset_request : "user_id FK"
+
+    han_immigrant_island ||--o| location : "island_case 1:1 UK"
+    han_immigrant_island ||--o{ time : "island_case 1:N"
+    han_immigrant_island ||--o{ food : "island_case 1:N"
+    han_immigrant_island ||--o{ building : "个案×维度 1:N"
+    han_immigrant_island ||--o| art : "island_case 1:1"
+    han_immigrant_island ||--o| ritual : "island_case 1:1"
+    han_immigrant_island ||--o| religion : "island_case 1:1"
+    han_immigrant_island ||--o{ resources : "island_case 1:N"
+
+    analytics_user {
+        int id PK
+    }
+
+    analytics_password_reset_request {
+        int id PK
+        int user_id FK
+    }
+
+    han_immigrant_island {
+        int id PK
+        varchar island_case UK
+    }
+
+    location {
+        bigint id PK
+        varchar island_case UK
+    }
+
+    time {
+        bigint id PK
+        varchar island_case
+    }
+
+    food {
+        int id PK
+        varchar island_case
+    }
+
+    building {
+        varchar island_case PK
+        varchar type PK
+    }
+
+    art {
+        varchar island_case PK
+    }
+
+    ritual {
+        varchar island_case PK
+    }
+
+    religion {
+        varchar island_case PK
+    }
+
+    resources {
+        int id PK
+        varchar island_case
+    }

@@ -1,0 +1,38 @@
+%% 历史脉络时段表 time
+
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  E["历史脉络时段\n(time)"]
+  id(["主键 id"])
+  ic(["个案名称 island_case"])
+  im(["移民类型 immigration_type"])
+  so(["时段排序 sort_order"])
+  sy(["起始年 start_year"])
+  ey(["结束年 end_year"])
+  oe(["是否延续至今 open_end"])
+  dl(["朝代标签 dynasty_label"])
+  gl(["地理叙事 geographic_location"])
+  sd(["阶段说明 stage_description"])
+  plat(["示意点纬度 plot_lat"])
+  plng(["示意点经度 plot_lng"])
+  pj(["路径边界 JSON plot_boundaries_json"])
+  ca(["创建时间 created_at"])
+  E --- id
+  E --- ic
+  E --- im
+  E --- so
+  E --- sy
+  E --- ey
+  E --- oe
+  E --- dl
+  E --- gl
+  E --- sd
+  E --- plat
+  E --- plng
+  E --- pj
+  E --- ca
+
+  classDef entity fill:#3d7dcc,stroke:#1a4480,color:#fff,font-weight:bold;
+  classDef attr fill:#f0a030,stroke:#8c5a00,color:#111;
+  class E entity;
+  class id,ic,im,so,sy,ey,oe,dl,gl,sd,plat,plng,pj,ca attr;

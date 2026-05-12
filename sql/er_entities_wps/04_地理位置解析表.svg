@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="880" viewBox="0 0 880 880">
+
+  <defs>
+    <pattern id="chenGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d8d8d8" stroke-width="0.6" />
+    </pattern>
+  </defs>
+<rect x="0" y="0" width="100%" height="100%" fill="url(#chenGrid)" />
+<line x1="440.00" y1="412.00" x2="440.00" y2="165.90" stroke="#000" stroke-width="1.2" />
+<line x1="454.70" y1="412.00" x2="566.41" y2="199.15" stroke="#000" stroke-width="1.2" />
+<line x1="480.57" y1="412.00" x2="656.50" y2="290.56" stroke="#000" stroke-width="1.2" />
+<line x1="550.00" y1="426.64" x2="676.20" y2="411.32" stroke="#000" stroke-width="1.2" />
+<line x1="513.83" y1="468.00" x2="676.28" y2="529.61" stroke="#000" stroke-width="1.2" />
+<line x1="464.81" y1="468.00" x2="618.27" y2="641.23" stroke="#000" stroke-width="1.2" />
+<line x1="446.90" y1="468.00" x2="505.48" y2="705.66" stroke="#000" stroke-width="1.2" />
+<line x1="433.10" y1="468.00" x2="374.52" y2="705.66" stroke="#000" stroke-width="1.2" />
+<line x1="415.19" y1="468.00" x2="261.73" y2="641.23" stroke="#000" stroke-width="1.2" />
+<line x1="366.17" y1="468.00" x2="203.72" y2="529.61" stroke="#000" stroke-width="1.2" />
+<line x1="330.00" y1="426.64" x2="203.80" y2="411.32" stroke="#000" stroke-width="1.2" />
+<line x1="399.43" y1="412.00" x2="223.50" y2="290.56" stroke="#000" stroke-width="1.2" />
+<line x1="425.30" y1="412.00" x2="313.59" y2="199.15" stroke="#000" stroke-width="1.2" />
+<ellipse cx="440.00" cy="147.50" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="575.93" cy="181.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="680.72" cy="273.84" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="730.37" cy="404.74" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="713.49" cy="543.72" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="633.96" cy="658.94" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="510.00" cy="724.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="370.00" cy="724.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="246.04" cy="658.94" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="166.51" cy="543.72" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="149.63" cy="404.74" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="199.28" cy="273.84" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="304.07" cy="181.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<rect x="330.00" y="412.00" width="220" height="56.00" fill="#fff" stroke="#000" stroke-width="1.4" />
+<text x="440.00" y="440.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="24" font-weight="600" fill="#000">地理位置解析表</text>
+<text x="440.00" y="147.50" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">id</text>
+<text x="575.93" y="181.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">个案名称</text>
+<text x="680.72" y="273.84" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">移民类型</text>
+<text x="730.37" y="404.74" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">位置原文</text>
+<text x="713.49" y="543.72" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">省级</text>
+<text x="633.96" y="658.94" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">地级字段</text>
+<text x="510.00" y="724.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">中心经度</text>
+<text x="370.00" y="724.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">中心纬度</text>
+<text x="246.04" y="658.94" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">解析方式</text>
+<text x="166.51" y="543.72" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">行政区边界</text>
+<text x="149.63" y="404.74" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">排序</text>
+<text x="199.28" y="273.84" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">创建时间</text>
+<text x="304.07" y="181.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">更新时间</text>
+</svg>

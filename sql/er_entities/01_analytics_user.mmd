@@ -1,0 +1,29 @@
+%% 数据分析用户表 analytics_user（实体-属性图，Chen 风格示意）
+%% 图号可按论文调整，例如：图 4.x 数据分析用户实体图
+
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  E["数据分析用户\n(analytics_user)"]
+  id(["主键 id"])
+  username(["用户名 username"])
+  password(["密码 password"])
+  role(["角色 role"])
+  org(["组织单位 organization_unit"])
+  phone(["电话 phone"])
+  approval(["审核状态 approval_status"])
+  ct(["创建时间 created_at"])
+  ut(["更新时间 updated_at"])
+  E --- id
+  E --- username
+  E --- password
+  E --- role
+  E --- org
+  E --- phone
+  E --- approval
+  E --- ct
+  E --- ut
+
+  classDef entity fill:#3d7dcc,stroke:#1a4480,color:#fff,font-weight:bold;
+  classDef attr fill:#f0a030,stroke:#8c5a00,color:#111;
+  class E entity;
+  class id,username,password,role,org,phone,approval,ct,ut attr;

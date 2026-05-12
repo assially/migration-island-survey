@@ -1,0 +1,26 @@
+%% 艺术文化归纳表 art（主键：个案名称）
+
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  E["艺术文化归纳\n(art)"]
+  ic(["主键 个案名称 island_case"])
+  ij(["非遗条目 JSON ich_items_json"])
+  af(["艺术形式 JSON art_forms_json"])
+  tg(["来源地标签 JSON migration_origin_tags_json"])
+  hl(["个案特色提要 case_highlights"])
+  ca(["创建时间 created_at"])
+  ua(["更新时间 updated_at"])
+  E --- ic
+  E --- ij
+  E --- af
+  E --- tg
+  E --- hl
+  E --- ca
+  E --- ua
+
+  classDef entity fill:#3d7dcc,stroke:#1a4480,color:#fff,font-weight:bold;
+  classDef attr fill:#f0a030,stroke:#8c5a00,color:#111;
+  classDef pk fill:#f0a030,stroke:#b00020,stroke-width:3px,color:#111;
+  class E entity;
+  class ij,af,tg,hl,ca,ua attr;
+  class ic pk;

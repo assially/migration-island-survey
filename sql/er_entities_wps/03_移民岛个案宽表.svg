@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+
+  <defs>
+    <pattern id="chenGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d8d8d8" stroke-width="0.6" />
+    </pattern>
+  </defs>
+<rect x="0" y="0" width="100%" height="100%" fill="url(#chenGrid)" />
+<line x1="450.00" y1="422.00" x2="450.00" y2="109.59" stroke="#000" stroke-width="1.2" />
+<line x1="461.60" y1="422.00" x2="579.75" y2="136.75" stroke="#000" stroke-width="1.2" />
+<line x1="478.00" y1="422.00" x2="686.18" y2="213.82" stroke="#000" stroke-width="1.2" />
+<line x1="517.60" y1="422.00" x2="746.23" y2="327.30" stroke="#000" stroke-width="1.2" />
+<line x1="560.00" y1="450.00" x2="750.81" y2="450.00" stroke="#000" stroke-width="1.2" />
+<line x1="517.60" y1="478.00" x2="746.23" y2="572.70" stroke="#000" stroke-width="1.2" />
+<line x1="478.00" y1="478.00" x2="686.18" y2="686.18" stroke="#000" stroke-width="1.2" />
+<line x1="461.60" y1="478.00" x2="579.75" y2="763.25" stroke="#000" stroke-width="1.2" />
+<line x1="450.00" y1="478.00" x2="450.00" y2="790.41" stroke="#000" stroke-width="1.2" />
+<line x1="438.40" y1="478.00" x2="320.25" y2="763.25" stroke="#000" stroke-width="1.2" />
+<line x1="422.00" y1="478.00" x2="213.82" y2="686.18" stroke="#000" stroke-width="1.2" />
+<line x1="382.40" y1="478.00" x2="153.77" y2="572.70" stroke="#000" stroke-width="1.2" />
+<line x1="340.00" y1="450.00" x2="149.19" y2="450.00" stroke="#000" stroke-width="1.2" />
+<line x1="382.40" y1="422.00" x2="153.77" y2="327.30" stroke="#000" stroke-width="1.2" />
+<line x1="422.00" y1="422.00" x2="213.82" y2="213.82" stroke="#000" stroke-width="1.2" />
+<line x1="438.40" y1="422.00" x2="320.25" y2="136.75" stroke="#000" stroke-width="1.2" />
+<ellipse cx="450.00" cy="91.19" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="587.31" cy="118.50" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="703.72" cy="196.28" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="781.50" cy="312.69" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="808.81" cy="450.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="781.50" cy="587.31" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="703.72" cy="703.72" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="587.31" cy="781.50" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="450.00" cy="808.81" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="312.69" cy="781.50" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="196.28" cy="703.72" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="118.50" cy="587.31" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="91.19" cy="450.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="118.50" cy="312.69" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="196.28" cy="196.28" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="312.69" cy="118.50" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<rect x="340.00" y="422.00" width="220" height="56.00" fill="#fff" stroke="#000" stroke-width="1.4" />
+<text x="450.00" y="450.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="24" font-weight="600" fill="#000">移民岛个案宽表</text>
+<text x="450.00" y="91.19" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">主键 id</text>
+<text x="587.31" y="118.50" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">个案名称</text>
+<text x="703.72" y="196.28" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">移民类型</text>
+<text x="781.50" y="312.69" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">地理位置</text>
+<text x="808.81" y="450.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">历史脉络</text>
+<text x="781.50" y="587.31" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">饮食</text>
+<text x="703.72" y="703.72" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">建筑</text>
+<text x="587.31" y="781.50" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">语言</text>
+<text x="450.00" y="808.81" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">服饰</text>
+<text x="312.69" y="781.50" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">人生仪礼</text>
+<text x="196.28" y="703.72" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">节庆</text>
+<text x="118.50" y="587.31" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">艺术</text>
+<text x="91.19" y="450.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">宗教</text>
+<text x="118.50" y="312.69" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">生计</text>
+<text x="196.28" y="196.28" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">创建时间</text>
+<text x="312.69" y="118.50" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">更新时间</text>
+</svg>

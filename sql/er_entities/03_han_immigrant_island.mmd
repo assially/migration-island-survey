@@ -1,0 +1,42 @@
+%% 移民岛个案宽表 han_immigrant_island
+
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  E["移民岛个案宽表\n(han_immigrant_island)"]
+  id(["主键 id"])
+  ic(["个案名称 island_case"])
+  it(["移民类型 immigration_type"])
+  gl(["地理位置 geographic_location"])
+  hc(["历史脉络 historical_context"])
+  dc(["饮食 dietary_culture"])
+  as(["建筑 architectural_style"])
+  lf(["语言 language_feature"])
+  cc(["服饰 costume_culture"])
+  lr(["人生仪礼 life_ritual"])
+  fc(["节庆 festival_custom"])
+  ac(["艺术 art_culture"])
+  rb(["宗教 religious_belief"])
+  lp(["生计 livelihood_pattern"])
+  ctm(["创建时间 create_time"])
+  utm(["更新时间 update_time"])
+  E --- id
+  E --- ic
+  E --- it
+  E --- gl
+  E --- hc
+  E --- dc
+  E --- as
+  E --- lf
+  E --- cc
+  E --- lr
+  E --- fc
+  E --- ac
+  E --- rb
+  E --- lp
+  E --- ctm
+  E --- utm
+
+  classDef entity fill:#3d7dcc,stroke:#1a4480,color:#fff,font-weight:bold;
+  classDef attr fill:#f0a030,stroke:#8c5a00,color:#111;
+  class E entity;
+  class id,ic,it,gl,hc,dc,as,lf,cc,lr,fc,ac,rb,lp,ctm,utm attr;

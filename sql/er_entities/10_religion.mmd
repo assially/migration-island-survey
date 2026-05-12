@@ -1,0 +1,24 @@
+%% 宗教信仰归纳表 religion（主键：个案名称）
+
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  E["宗教信仰归纳\n(religion)"]
+  ic(["主键 个案名称 island_case"])
+  pl(["保留程度 preservation_level"])
+  diff(["与中原及周边差异 central_surrounding_diff"])
+  cj(["祭祀与仪式环节 JSON ceremony_stages_json"])
+  ca(["创建时间 created_at"])
+  ua(["更新时间 updated_at"])
+  E --- ic
+  E --- pl
+  E --- diff
+  E --- cj
+  E --- ca
+  E --- ua
+
+  classDef entity fill:#3d7dcc,stroke:#1a4480,color:#fff,font-weight:bold;
+  classDef attr fill:#f0a030,stroke:#8c5a00,color:#111;
+  classDef pk fill:#f0a030,stroke:#b00020,stroke-width:3px,color:#111;
+  class E entity;
+  class pl,diff,cj,ca,ua attr;
+  class ic pk;

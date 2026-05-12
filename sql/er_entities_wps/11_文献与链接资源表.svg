@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="820" viewBox="0 0 820 820">
+
+  <defs>
+    <pattern id="chenGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d8d8d8" stroke-width="0.6" />
+    </pattern>
+  </defs>
+<rect x="0" y="0" width="100%" height="100%" fill="url(#chenGrid)" />
+<line x1="410.00" y1="382.00" x2="410.00" y2="244.40" stroke="#000" stroke-width="1.2" />
+<line x1="438.00" y1="382.00" x2="522.57" y2="297.43" stroke="#000" stroke-width="1.2" />
+<line x1="520.00" y1="410.00" x2="536.00" y2="410.00" stroke="#000" stroke-width="1.2" />
+<line x1="438.00" y1="438.00" x2="522.57" y2="522.57" stroke="#000" stroke-width="1.2" />
+<line x1="410.00" y1="438.00" x2="410.00" y2="575.60" stroke="#000" stroke-width="1.2" />
+<line x1="382.00" y1="438.00" x2="297.43" y2="522.57" stroke="#000" stroke-width="1.2" />
+<line x1="300.00" y1="410.00" x2="284.00" y2="410.00" stroke="#000" stroke-width="1.2" />
+<line x1="382.00" y1="382.00" x2="297.43" y2="297.43" stroke="#000" stroke-width="1.2" />
+<ellipse cx="410.00" cy="226.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="540.11" cy="279.89" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="594.00" cy="410.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="540.11" cy="540.11" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="410.00" cy="594.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="279.89" cy="540.11" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="226.00" cy="410.00" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<ellipse cx="279.89" cy="279.89" rx="58.00" ry="18.40" fill="#fff" stroke="#000" stroke-width="1.2" />
+<rect x="300.00" y="382.00" width="220" height="56.00" fill="#fff" stroke="#000" stroke-width="1.4" />
+<text x="410.00" y="410.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="24" font-weight="600" fill="#000">文献与链接资源表</text>
+<text x="410.00" y="226.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">id</text>
+<text x="540.11" y="279.89" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">个案名称</text>
+<text x="594.00" y="410.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">资源大类</text>
+<text x="540.11" y="540.11" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">子类别</text>
+<text x="410.00" y="594.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">标题</text>
+<text x="279.89" y="540.11" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">链接或路径</text>
+<text x="226.00" y="410.00" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">资源类型</text>
+<text x="279.89" y="279.89" text-anchor="middle" dominant-baseline="middle" font-family="SimSun, SimHei, Microsoft YaHei, sans-serif" font-size="20" fill="#000">创建时间</text>
+</svg>

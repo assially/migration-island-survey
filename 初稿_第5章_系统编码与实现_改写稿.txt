@@ -1,0 +1,97 @@
+第5章  系统编码与实现
+
+本章围绕「中国南方明清以来汉族『移民岛』的人类学调查系统设计与实现——数据分析模块」的实际代码，说明开发环境、前后端分层、核心 REST 接口与前端页面的对应关系，并对个案库、空间与时间分析、文化要素对比、资源与报表等关键实现作结构化阐述。系统前端采用 React 18 与 TypeScript，以 Vite 构建，UI 采用 Ant Design 6；地图采用 Leaflet 与 react-leaflet；统计图表采用 ECharts 与 echarts-for-react。后端采用 Node.js（ES Module）与 Express，数据访问使用 mysql2/promise；用户会话采用 jsonwebtoken 签发与校验 Bearer Token。开发联调时，Vite 将 /api、/datas、/uploads 代理至本机 API 服务端口（默认由环境变量 API_PORT 指定，与 server/index.mjs 监听一致），便于前后端同源调试。
+
+5.1  开发环境与总体结构
+
+（1）功能与结构说明
+
+数据分析模块以「浏览器单页应用 + 轻量 REST API + MySQL」为主架构。前端入口为 App.tsx：使用 react-router-dom 的 BrowserRouter 注册路由；受保护业务页面包裹在 ProtectedRoute 内，超级管理员专属路由再套 SuperAdminRoute。主框架页 MainLayout.tsx 负责侧栏导航、顶栏筛选与内容区 Outlet，菜单项与业务路径一一对应：数据概览（/）、个案库（/data）、资源导入（/resources/import）、空间与地理（/spatial）、历史脉络（/timeline）、文化要素对比（/charts 及子路径）、报表导出（/reports）、系统设置占位（/settings），以及超级管理员可见的用户管理（/admin/users）。
+
+（2）代码与配置说明
+
+前端工程脚本见 package.json：开发态通过 concurrently 并行启动 node server/index.mjs 与 vite；构建为 tsc 类型检查通过后 vite build。Vite 配置 vite.config.ts 中通过 server.proxy 将 /api 等前缀转发至 Node 服务，避免跨域并统一开发体验。
+
+后端入口 server/index.mjs 集中挂载鉴权 mountAuth、各业务 GET/POST/PUT/PATCH/DELETE 路由及文件上传（multer）。个案主数据由 loadIslandCasesPayload 等装载逻辑聚合多表字段后返回 JSON；时间轴、饮食关键词、建筑维度、仪礼/宗教/艺术等专题表由对应模块读取或回写。
+
+（3）效果说明
+
+研究人员登录后进入主布局即可在侧栏切换各分析子系统；未登录访问受保护路径会被重定向至登录页。图5.1 建议截取：项目根目录与 src/、server/ 并列的 IDE 资源管理器及 package.json 脚本区。
+
+5.2  用户认证与权限控制模块
+
+（1）功能描述
+
+系统用户区分为研究人员（researcher）、数据管理员（data_admin）、超级管理员（super_admin），注册时选择组织单位（研究所/数据中心/超级管理中心）并映射默认角色；新注册用户处于待审批状态，由超级管理员在「用户管理」中批准或拒绝。登录成功后服务端返回 JWT，前端在后续请求头中携带 Authorization: Bearer <token>；服务端 authMiddleware 校验签名与有效期，requireRoles 用于限制仅超级管理员可访问的接口。
+
+（2）代码描述
+
+前端封装见 src/api/auth.ts：loginApi 向 /api/auth/login 提交 JSON；registerApi 向 /api/auth/register 注册；fetchMe、fetchPendingUsers、approveUserApi 等使用 Bearer 头调用 /api/auth/me、/api/auth/pending-users、/api/auth/approve-user。路由层 ProtectedRoute 与 SuperAdminRoute 根据本地存储的 token 与用户信息决定渲染或跳转。
+
+后端 server/auth.mjs 使用 jsonwebtoken 的 sign 与 verify，JWT_SECRET、JWT_EXPIRES_IN 可由环境变量配置；数据库默认库名由 MYSQL_DATABASE 等环境变量指定，并对常见 MySQL 连接错误返回可读 JSON 提示，便于部署排障。
+
+（3）效果说明
+
+图5.2 建议截取：登录页与注册页；图5.3 建议截取：超级管理员用户审批列表及操作结果提示。
+
+5.3  个案库与主数据服务模块
+
+（1）功能描述
+
+个案库页面展示「移民岛」典型个案及其多维度长文本字段（历史脉络、饮食、建筑、语言、仪礼、宗教、艺术等），支持表格展开、筛选与字段维护（权限允许时）。主列表数据来自后端 /api/island-cases 聚合结果；开发环境下若库中暂无个案，前端可回退加载 public 下静态演示 JSON，保证界面可演示。
+
+（2）代码描述
+
+前端 src/api/islandCases.ts 中 fetchIslandCases 对 /api/island-cases 发起请求并带内存缓存；invalidateIslandCasesCache 在保存主表后清除缓存以便刷新。页面 CaseLibraryPage 与 hooks/useIslandCases.ts 组合拉取数据并驱动表格与展开行组件。
+
+后端 server/index.mjs 中 app.get('/api/island-cases', …) 调用 loadIslandCasesPayload 等逻辑从 MySQL 多表联结或分步查询后组装为前端约定的 JSON 结构（含 cases 数组及附属统计所需字段）。
+
+（3）效果说明
+
+图5.4 建议截取：个案库总表与单行展开后的多栏内容；图5.5 建议截取：筛选条件与结果变化。
+
+5.4  空间与地理、历史脉络分析模块
+
+（1）功能描述
+
+「空间与地理」子模块在地图上展示个案点位、行政区阴影、边界 GeoJSON 等，支持与高德瓦片或 Leaflet 惯用图层配合（项目内对 GCJ-02 与坐标转换有专门工具函数）。「历史脉络」子模块以时间分段、迁移路径、节点说明等形式呈现个案历史过程，可与地图联动理解时空关系。
+
+（2）代码描述
+
+前端 SpatialAnalysisPage.tsx、TimelinePage.tsx 与组件 IslandLocationMap、MigrationTimelineMap 等使用 react-leaflet 挂载 MapContainer、TileLayer、Marker、Polyline 等。后端提供 app.get('/api/locations', …)、app.get('/api/timeline', …) 等接口返回地理位置解析表、时段表及路径节点数据；server 侧含 haversineKm、边界 JSON 解析与 segment 合并等辅助逻辑，将数据库中的文本与 GeoJSON 转为前端可直接绑定的结构。
+
+（3）效果说明
+
+图5.6 建议截取：空间分析页地图与侧边信息；图5.7 建议截取：历史脉络时间轴或地图联动视图。
+
+5.5  文化要素对比与可视化模块
+
+（1）功能描述
+
+「文化要素对比」在菜单下分为建筑、饮食、语言、人生仪礼、宗教信仰、艺术文化等子路由，均进入 ChartsPage，由路径区分默认 Tab 或图表套件。各专题从对应表或分析工具函数汇总指标，使用 ECharts 绘制柱状图、雷达图、饼图等；部分维度分析逻辑位于 src/utils/*Analysis.ts 与 hooks（如 useFoodKeywords、useRitualRows）中，保持展示与统计解耦。
+
+（2）代码描述
+
+前端 ChartsPage.tsx 组织各子面板；ChartsOverviewConsole 等组件负责 ECharts option 与筛选条件同步。后端提供 /api/food、/api/building、/api/ritual、/api/religion、/api/art 等 GET 接口供列表与统计读取；部分 PUT/POST 用于保存人工修订或触发同步脚本对应的写库逻辑（详见 server/index.mjs 路由块）。
+
+（3）效果说明
+
+图5.8 建议截取：文化要素对比总览；图5.9～图5.14 建议分别截取各子维度图表与筛选交互。
+
+5.6  资源导入、智能辅助与报表导出模块
+
+（1）功能描述
+
+资源导入页支持田野调查产生的文档、图像、音视频等上传与元数据录入；服务端使用 multer 落盘至约定目录，并对 PDF 等格式做文本抽取或外链解析（具体能力以当前 server 实现为准）。饮食、建筑、仪礼、宗教、艺术等字段可结合 DeepSeek 等外部大模型接口做结构化抽取（server 下 deepseek*.mjs、upsert*.mjs），用于减轻人工编码量，结果仍可由研究人员在个案库中校对。报表导出支持按个案或按模块导出 Excel 工作簿（服务端 buildCaseLibraryExportWorkbook），以及前端基于 html2canvas、pdf-lib 等组合的打印/PDF 导出流程（见 ReportExportPage 与 export 相关 API）。
+
+（2）代码描述
+
+前端 ResourceUploadPage、ReportExportPage 与 src/api/exportReport.ts 等调用 /api/resources、/api/export/byCases、/api/export/byModules 等路由。后端 caseLibraryExport.mjs 负责列定义与 xlsx 生成；index.mjs 中注册 multipart 上传与鉴权中间件，保证仅登录用户或特定角色可写。
+
+（3）效果说明
+
+图5.15 建议截取：资源上传表单与列表；图5.16 建议截取：导出对话框与生成文件下载。
+
+5.7  本章小结
+
+本章所述实现与《中国南方明清以来汉族「移民岛」的人类学调查系统设计与实现——数据分析模块》的技术选型及需求一致：前端采用 React + TypeScript + Vite + Ant Design 实现可维护的分析门户与可视化交互；后端采用 Express + mysql2 提供一致的 JSON API 与文件服务；安全上采用 JWT 与基于角色的接口控制。系统围绕「个案—空间—时间—文化要素—资源—报表」形成闭环，替代了原稿中与博物馆门票、订单核销、个性化推荐等无关的叙述与代码示例。论文排版时请将本章各节图表编号与图题替换为本人运行截图，并同步更新目录页中第5章小节标题（若与本文小节标题一致则刷新域即可）。

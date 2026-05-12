@@ -1,0 +1,145 @@
+%% 数据库 immigrant_analyze（来源：D:\bigfinal\works\immigrant_analyze.sql）
+%% 在支持 Mermaid 的编辑器中打开本文件预览 erDiagram
+%% WPS 插入流程：见 sql/er_entities/mermaid_for_wps.md §0（同内容可复制导出 PNG/SVG）
+
+%%{init: {'theme': 'base'}}%%
+erDiagram
+    analytics_user ||--o{ analytics_password_reset_request : "user_id FK"
+
+    analytics_user {
+        int id PK
+        varchar username UK
+        varchar password
+        varchar role
+        varchar organization_unit
+        varchar phone
+        varchar approval_status
+        datetime created_at
+        datetime updated_at
+    }
+
+    analytics_password_reset_request {
+        int id PK
+        int user_id FK
+        varchar status
+        datetime created_at
+        datetime resolved_at
+    }
+
+    han_immigrant_island ||--o| location : "island_case 逻辑 1:1 UK"
+    han_immigrant_island ||--o{ time : "island_case 1:N"
+    han_immigrant_island ||--o{ food : "island_case 1:N"
+    han_immigrant_island ||--o{ building : "个案×维度 1:N 复合PK"
+    han_immigrant_island ||--o| art : "island_case PK 1:1"
+    han_immigrant_island ||--o| ritual : "island_case PK 1:1"
+    han_immigrant_island ||--o| religion : "island_case PK 1:1"
+    han_immigrant_island ||--o{ resources : "island_case 1:N"
+
+    han_immigrant_island {
+        int id PK
+        varchar island_case UK "个案名称"
+        varchar immigration_type "移民类型"
+        text geographic_location
+        text historical_context
+        text dietary_culture
+        text architectural_style
+        text language_feature
+        text costume_culture
+        text life_ritual
+        text festival_custom
+        text art_culture
+        text religious_belief
+        text livelihood_pattern
+        datetime create_time
+        datetime update_time
+    }
+
+    location {
+        bigint id PK
+        varchar island_case UK
+        varchar migration_type
+        mediumtext location_text "位置原文"
+        varchar province
+        varchar prefecture_city "省州/地级口径"
+        decimal center_lng
+        decimal center_lat
+        varchar parse_method
+        mediumtext boundary_geojson
+        int sort_order
+        datetime create_time
+        datetime update_time
+    }
+
+    time {
+        bigint id PK
+        varchar island_case
+        varchar immigration_type
+        int sort_order
+        int start_year
+        int end_year
+        tinyint open_end "是否延续至今"
+        varchar dynasty_label
+        mediumtext geographic_location "地理叙事"
+        mediumtext stage_description
+        decimal plot_lat
+        decimal plot_lng
+        mediumtext plot_boundaries_json
+        datetime created_at
+    }
+
+    food {
+        int id PK
+        varchar island_case
+        varchar keyword
+        varchar category "饮食类型"
+        int hit_count
+        varchar photo_path
+        timestamp created_at
+    }
+
+    building {
+        varchar island_case PK "联合主键之一"
+        varchar type PK "维度类型 enum"
+        text value "关键词取值"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    art {
+        varchar island_case PK
+        json ich_items_json
+        json art_forms_json
+        json migration_origin_tags_json
+        text case_highlights
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    ritual {
+        varchar island_case PK
+        varchar preservation_level
+        text central_surrounding_diff
+        json ceremony_stages_json
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    religion {
+        varchar island_case PK
+        varchar preservation_level
+        text central_surrounding_diff
+        json ceremony_stages_json
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    resources {
+        int id PK
+        varchar island_case
+        varchar category "资源大类"
+        varchar subcategory
+        varchar title
+        varchar url "链接或路径"
+        varchar resource_type
+        timestamp created_at
+    }

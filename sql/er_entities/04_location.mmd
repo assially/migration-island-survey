@@ -1,0 +1,36 @@
+%% 地理位置解析表 location
+
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  E["地理位置解析\n(location)"]
+  id(["主键 id"])
+  ic(["个案名称 island_case"])
+  mt(["移民类型 migration_type"])
+  lt(["位置原文 location_text"])
+  pr(["省/省级 province"])
+  pf(["省州字段 prefecture_city"])
+  clng(["中心经度 center_lng"])
+  clat(["中心纬度 center_lat"])
+  pm(["解析方式 parse_method"])
+  gj(["行政区边界 GeoJSON boundary_geojson"])
+  so(["排序 sort_order"])
+  ctm(["创建时间 create_time"])
+  utm(["更新时间 update_time"])
+  E --- id
+  E --- ic
+  E --- mt
+  E --- lt
+  E --- pr
+  E --- pf
+  E --- clng
+  E --- clat
+  E --- pm
+  E --- gj
+  E --- so
+  E --- ctm
+  E --- utm
+
+  classDef entity fill:#3d7dcc,stroke:#1a4480,color:#fff,font-weight:bold;
+  classDef attr fill:#f0a030,stroke:#8c5a00,color:#111;
+  class E entity;
+  class id,ic,mt,lt,pr,pf,clng,clat,pm,gj,so,ctm,utm attr;
