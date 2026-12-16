@@ -1,30 +1,57 @@
-# React + TypeScript + Vite
+# Migration Island Survey
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A case-centered research workspace for turning field documents into reviewable sources, comparable cases, and exportable research material.
 
-Currently, two official plugins are available:
+Built as a graduation project on Han Chinese migration communities in southern China from the Ming and Qing periods onward. The product work covered researcher discovery, requirements documentation, and Axure prototyping. The application and its data model reflect the original research domain.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## The problem
 
-## Expanding the ESLint configuration
+Field notes often mix historical narratives, source links, and attachments. Small research teams need a way to assign those materials to a case before comparing cases across geography, chronology, or cultural dimensions.
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## What you can do
 
-- Configure the top-level `parserOptions` property like this:
+| Research task | Workflow |
+| --- | --- |
+| Organize source material | Paste text or extract text from a supported document, review AI-suggested link titles and URLs, and import selected material into a case. Attachments can be uploaded separately. |
+| Explore cases | Filter the case library, inspect detailed records, and explore geographic views and historical timelines. |
+| Compare cultural dimensions | Examine architecture, food, language, life-cycle rituals, religious beliefs, and arts. |
+| Prepare handoff material | Export Excel workbooks by case or module and generate PDF reports. |
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+## How it works
+
+The resource import flow separates extraction from persistence. The API returns candidate links, filters for HTTP(S) prefixes, and deduplicates exact URL strings in the extraction response. Researchers can correct titles, URLs, and categories, add or remove rows, and confirm the destination case before saving. The application submits complete rows individually and reports aggregate submission outcomes.
+
+![The implemented case library interface](assets/04-case-library.png)
+
+*Case library shown with the repository’s bundled sample data.*
+
+## Run locally
+
+Use Node.js with npm and a MySQL instance. From the repository root:
+
+```bash
+npm ci
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+1. Copy `.env.example` to `.env` and configure the MySQL connection and `JWT_SECRET`.
+2. Initialize a dedicated development database with the case schema and the relevant feature schemas under `sql/`. Inspect the SQL before importing it. The repository includes a case dataset in `sql/han_immigrant_island.sql` and a development user seed in `sql/analytics_auth_users.sql`.
+3. Set `DEEPSEEK_API_KEY` to enable AI-assisted extraction. Map and geocoding options are documented in `.env.example`. Background-derived tables have separate initialization and sync steps documented in the same file.
+4. Start the frontend and API:
+
+   ```bash
+   npm run dev
+   ```
+
+Vite forwards `/api`, `/datas`, and `/uploads` to the API server. Run `npm run build` to check TypeScript and build the frontend.
+
+## Architecture
+
+- **Web application** uses React, TypeScript, Vite, and Ant Design.
+- **Maps and charts** use Leaflet and ECharts.
+- **API and storage** use Express and MySQL, with JWT-based sessions.
+
+## Commercial pilot
+
+A first customer to test is a small heritage documentation team or research group with a defined backlog and an upcoming reporting deadline. A fixed-scope deployment and onboarding engagement could cover one batch of source material, category configuration, and a report handoff.
+
+A pilot would compare time per reviewed document, missed or misfiled links, and rework against the team's manual process. The graduation project demonstrates the workflow. Paid demand and productivity gains remain unvalidated.
