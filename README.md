@@ -4,6 +4,12 @@ A case-centered research workspace for turning field documents into reviewable s
 
 Built as a graduation project on Han Chinese migration communities in southern China from the Ming and Qing periods onward. The product work covered researcher discovery, requirements documentation, and Axure prototyping. The application and its data model reflect the original research domain.
 
+## Product demo
+
+![Animated walkthrough of pasting field notes, reviewing extracted links, correcting a title, and confirming import](assets/resource-import-demo.gif)
+
+The walkthrough shows the running application with sample field notes, simulated extraction results, and simulated submissions.
+
 ## The problem
 
 Field notes often mix historical narratives, source links, and attachments. Small research teams need a way to assign those materials to a case before comparing cases across geography, chronology, or cultural dimensions.
